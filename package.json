@@ -1,16 +1,25 @@
 {
-  "name": "postman-ops-template",
-  "version": "1.0.0",
-  "description": "Portable local ops tracker template for stage-based campaign management.",
-  "main": "server.js",
-  "type": "commonjs",
+  "name": "postman-ops-public-clone",
+  "version": "0.1.0",
   "private": true,
   "scripts": {
-    "dev": "node server.js",
-    "start": "node server.js",
-    "check": "node --check server.js"
+    "dev": "next dev -H 127.0.0.1 -p 3020",
+    "build": "next build",
+    "start": "next start -H 127.0.0.1 -p 3020",
+    "typecheck": "tsc --noEmit"
   },
   "dependencies": {
-    "express": "^5.2.1"
+    "next": "15.5.18",
+    "react": "18.3.1",
+    "react-dom": "18.3.1"
+  },
+  "devDependencies": {
+    "@types/node": "^22.15.30",
+    "@types/react": "^18.3.23",
+    "@types/react-dom": "^18.3.7",
+    "typescript": "^5.8.3"
+  },
+  "overrides": {
+    "postcss": "^8.5.10"
   }
 }

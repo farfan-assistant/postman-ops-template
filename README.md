@@ -1,55 +1,40 @@
-# Postman Ops Template
+# Postman Ops Public Clone
 
-Portable local ops tracker for stage-based campaign management.
+This is a sanitized clone of the internal Postman Ops campaign dashboard. It keeps the operating structure an agent needs to track a shared-postcard campaign, without private runtime data, local machine setup, live automation scripts, evidence screenshots, or account-specific settings.
 
-This is a clean template clone of the old Mission Control-style app. It keeps the useful operating structure and removes setup-specific dependencies:
+What is included:
 
-- no OpenClaw config reads
-- no agent/skill control center
-- no campaign timeline tab
-- no local machine paths required
-- no credentials required
-- no bundled private campaign data
+- Campaign dashboard and progress tracking
+- EDDM route table
+- Facebook group sourcing and join/warmup state
+- Warmup action log
+- Scheduled post calendar
+- Advertiser lead CRM
+- Category reservation tracker
+- Skill run history
+- JSON import and batch API routes for agent-driven updates
 
-## Run
+What was intentionally removed:
 
-```bash
-npm install
-npm run dev
-```
+- Skill Control Center UI and API
+- Campaign Timeline panel
+- Live automation scripts and launch/tunnel helpers
+- Private data stores, backups, screenshots, and evidence files
+- Local environment settings and machine-specific paths
 
-Open http://localhost:3333.
+Run locally:
 
-Use `PORT` if 3333 is busy:
+1. Install dependencies with npm install.
+2. Start the app with npm run dev.
+3. Open http://127.0.0.1:3020.
 
-```bash
-PORT=3340 npm run dev
-```
+The app falls back to neutral demo data from lib/seed.ts when data/postman-ops-store.json does not exist. To give an agent its own working state, create data/postman-ops-store.json using the shape in lib/types.ts or use the import API.
 
-## What Carries Over
+Useful API endpoints:
 
-- Dashboard with editable operating metrics
-- Project/stage kanban
-- Revenue tracker
-- Intel notes
-- Meetings/checkpoints
-- Content calendar
-- Notes
-- Local docs browser
-- System health page
-- CRM pipeline
-- Idea/campaign pipeline
+- POST /api/import/json merges a partial ops store.
+- POST /api/{entity}/batch upserts records for campaigns, routes, groups, warmup-actions, posts, or leads.
+- POST /api/skill-runs appends or updates skill run records.
+- GET /api/categories-taken returns reserved categories.
 
-## Storage
-
-The app stores working data in browser `localStorage` and backs it up to `data/ops-tracker-data.json` when the server is running.
-
-Override local paths if needed:
-
-```bash
-OPS_TRACKER_DATA_DIR=/path/to/data OPS_TRACKER_DOCS_ROOT=/path/to/docs npm run dev
-```
-
-## Handing To Another Agent
-
-Give the receiving agent this folder plus [docs/agent-bootstrap.md](docs/agent-bootstrap.md). They can replace the demo data through the UI and add their own docs under `docs/`.
+This clone is meant to transfer the operating framework, not the internal campaign data.

@@ -1,5 +1,20 @@
 node_modules/
-.DS_Store
+.next/
+out/
 .env
+.env.*
+!.env.example
+.DS_Store
+tsconfig.tsbuildinfo
+
+# Runtime/private operator data should stay out of the shareable clone.
 data/*.json
-!data/.gitkeep
+data/backups/
+data/evidence/
+evidence/
+public/evidence/*
+!public/evidence/.gitkeep
+*.png
+*.jpg
+*.jpeg
+*.webp
